@@ -1,5 +1,5 @@
 -- PostgreSQL schema for the Wiremit transfer service.
--- Run this file before seed.sql (for example, with psql -f schema.sql).
+-- Run this file before seed.sql 
 
 CREATE TABLE customers (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -14,7 +14,7 @@ CREATE TABLE recipients (
     full_name TEXT NOT NULL CHECK (length(trim(full_name)) > 0),
     account_reference TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    -- Required as the target of transfers' composite foreign key below.
+    -- Required as the target of transfers' composite foreign key 
     CONSTRAINT recipients_id_customer_id_unique UNIQUE (id, customer_id)
 );
 
@@ -28,6 +28,7 @@ CREATE TABLE transfers (
     status TEXT NOT NULL DEFAULT 'PENDING'
         CHECK (status IN ('PENDING', 'PAID', 'FAILED', 'CANCELLED')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    
     -- Prevents a transfer from naming another customer's recipient.
     CONSTRAINT transfers_recipient_belongs_to_customer_fk
         FOREIGN KEY (recipient_id, customer_id)
