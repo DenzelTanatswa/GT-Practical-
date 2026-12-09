@@ -1,4 +1,4 @@
--- (a) Pending transfers that have been waiting for more than one hour.
+-- (a) Pending transfers 
 SELECT
     t.id AS transfer_id,
     c.full_name AS customer_name,
