@@ -1,4 +1,4 @@
--- Small fictional dataset. Dates are relative to load time so the monthly
+--  Dates are relative to load time so the monthly
 -- query always has current-month rows and the pending query has older rows.
 
 INSERT INTO customers (id, full_name, email) OVERRIDING SYSTEM VALUE VALUES
@@ -26,6 +26,5 @@ INSERT INTO transfers (customer_id, recipient_id, amount, fee, total, status, cr
     (3, 4, 10.00, 2.00, 12.00, 'FAILED', CURRENT_TIMESTAMP - INTERVAL '45 days'),
     (3, 4, 75.00, 2.25, 77.25, 'PAID', CURRENT_TIMESTAMP - INTERVAL '4 days');
 
--- Keep explicitly assigned identity values in sync with the inserted rows.
 SELECT setval(pg_get_serial_sequence('customers', 'id'), (SELECT MAX(id) FROM customers));
 SELECT setval(pg_get_serial_sequence('recipients', 'id'), (SELECT MAX(id) FROM recipients));
